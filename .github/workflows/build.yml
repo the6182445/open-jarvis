@@ -1,4 +1,5 @@
 name: Build APK
+name: Build APK
 on: workflow_dispatch
 jobs:
   build:
@@ -18,6 +19,7 @@ jobs:
           J=$M/java/com/openjarvis
           sed -i '/socketServer\.start()/d' $J/ui/OverlayService.kt
           sed -i 's/"\.MainActivity"/".ui.MainActivity"/' $M/AndroidManifest.xml
+          sed -i "/^dependencies {/a implementation 'com.google.android.material:material:1.11.0'" app/build.gradle
           python3 -c "p='$J/bridge/SocketServer.kt';s=open(p).read();open(p,'w').write(s[:s.rfind('    companion object {')]+'}\n')"
           echo "android.useAndroidX=true" >> gradle.properties
           echo "org.gradle.jvmargs=-Xmx3g" >> gradle.properties
